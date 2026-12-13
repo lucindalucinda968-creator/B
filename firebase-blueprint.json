@@ -1,0 +1,286 @@
+{
+  "entities": {
+    "Property": {
+      "title": "Property",
+      "description": "Verified international rental property managed exclusively by RENTORIA administrators.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "country": { "type": "string", "enum": ["FR", "DE", "IT", "ES"] },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "neighborhood": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "addressAuthorized": { "type": "boolean" },
+        "address": { "type": "string", "maxLength": 200 },
+        "propertyType": { "type": "string", "enum": ["apartment", "house", "studio", "villa"] },
+        "furnished": { "type": "boolean" },
+        "bedrooms": { "type": "number" },
+        "surfaceArea": { "type": "number" },
+        "maxGuests": { "type": "number" },
+        "pricePerNight": { "type": "number" },
+        "pricePerWeek": { "type": "number" },
+        "pricePerMonth": { "type": "number" },
+        "extraFees": { "type": "number" },
+        "depositPercent": { "type": "number" },
+        "minNights": { "type": "number" },
+        "maxNights": { "type": "number" },
+        "amenities": { "type": "array" },
+        "rentalConditions": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "cancellationPolicy": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "availabilityStatus": { "type": "string", "enum": ["available", "limited", "unavailable"] },
+        "availableFrom": { "type": "string", "maxLength": 20 },
+        "availableTo": { "type": "string", "maxLength": 20 },
+        "photos": { "type": "array" },
+        "sourcePortal": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "sourceReference": { "type": "string", "maxLength": 100 },
+        "sourceUrl": { "type": "string", "maxLength": 300 },
+        "rightsMode": { "type": "string", "enum": ["reproduce_original", "synthesize_from_authorized"] },
+        "broadcastAuthorized": { "type": "boolean" },
+        "verified": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "description",
+        "country",
+        "city",
+        "neighborhood",
+        "addressAuthorized",
+        "propertyType",
+        "furnished",
+        "bedrooms",
+        "maxGuests",
+        "pricePerNight",
+        "extraFees",
+        "depositPercent",
+        "minNights",
+        "maxNights",
+        "amenities",
+        "rentalConditions",
+        "cancellationPolicy",
+        "availabilityStatus",
+        "photos",
+        "sourcePortal",
+        "broadcastAuthorized",
+        "verified",
+        "featured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PropertyInternalNote": {
+      "title": "PropertyInternalNote",
+      "description": "Internal RENTORIA administrator dossier for owner coordination (never exposed to clients).",
+      "type": "object",
+      "properties": {
+        "ownerContactInternal": { "type": "string", "maxLength": 500 },
+        "commissionTerms": { "type": "string", "maxLength": 500 },
+        "verificationNotes": { "type": "string", "maxLength": 1500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerContactInternal", "commissionTerms", "verificationNotes", "updatedAt"]
+    },
+    "ClientProfile": {
+      "title": "ClientProfile",
+      "description": "Authenticated client account storing personal contact coordinates and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 60 },
+        "preferredLanguage": { "type": "string", "enum": ["fr", "en", "de", "it", "es"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "BookingRequest": {
+      "title": "BookingRequest",
+      "description": "Booking estimation and reservation inquiry sent exclusively to RENTORIA administrators.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "propertyTitle": { "type": "string", "maxLength": 140 },
+        "propertyCountry": { "type": "string", "enum": ["FR", "DE", "IT", "ES"] },
+        "propertyCity": { "type": "string", "maxLength": 80 },
+        "clientUid": { "type": "string", "maxLength": 128 },
+        "guestMode": { "type": "boolean" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "checkIn": { "type": "string", "maxLength": 20 },
+        "checkOut": { "type": "string", "maxLength": 20 },
+        "nights": { "type": "number" },
+        "guests": { "type": "number" },
+        "pricePerNight": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "extraFees": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "depositPercent": { "type": "number" },
+        "depositAmount": { "type": "number" },
+        "remainingBalance": { "type": "number" },
+        "initialMessage": { "type": "string", "maxLength": 2000 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending_verification",
+            "checking_owner",
+            "payment_terms_sent",
+            "deposit_sent_by_client",
+            "owner_confirmed_receipt",
+            "confirmed",
+            "balance_settled",
+            "cancelled",
+            "unavailable"
+          ]
+        },
+        "depositStatus": { "type": "string", "enum": ["pending", "terms_sent", "client_declared", "owner_confirmed"] },
+        "balanceStatus": { "type": "string", "enum": ["pending", "settled"] },
+        "paymentInstructions": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "propertyId",
+        "propertyTitle",
+        "propertyCountry",
+        "propertyCity",
+        "clientUid",
+        "guestMode",
+        "fullName",
+        "email",
+        "phone",
+        "checkIn",
+        "checkOut",
+        "nights",
+        "guests",
+        "pricePerNight",
+        "subtotal",
+        "extraFees",
+        "totalPrice",
+        "depositPercent",
+        "depositAmount",
+        "remainingBalance",
+        "status",
+        "depositStatus",
+        "balanceStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BookingMessage": {
+      "title": "BookingMessage",
+      "description": "Message in centralized RENTORIA client-admin thread (never direct owner-client).",
+      "type": "object",
+      "properties": {
+        "senderRole": { "type": "string", "enum": ["client", "admin"] },
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "messageType": { "type": "string", "enum": ["inquiry", "reply", "payment_terms", "availability_confirmed", "booking_confirmed"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderRole", "senderUid", "senderName", "messageType", "body", "createdAt"]
+    },
+    "SearchInquiry": {
+      "title": "SearchInquiry",
+      "description": "Quick property search or direct inquiry submitted to RENTORIA team.",
+      "type": "object",
+      "properties": {
+        "clientUid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "enum": ["FR", "DE", "IT", "ES", "ANY"] },
+        "city": { "type": "string", "maxLength": 80 },
+        "budgetMax": { "type": "number" },
+        "notes": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "in_progress", "answered"] },
+        "adminReply": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientUid", "fullName", "email", "country", "notes", "status", "createdAt", "updatedAt"]
+    },
+    "ImportPartnerFeed": {
+      "title": "ImportPartnerFeed",
+      "description": "Authorized partner portal feed configuration and compliance log.",
+      "type": "object",
+      "properties": {
+        "portalName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "country": { "type": "string", "enum": ["FR", "DE", "IT", "ES"] },
+        "integrationMode": {
+          "type": "string",
+          "enum": ["official_api", "xml_feed", "json_feed", "syndication_agreement"]
+        },
+        "agreementRef": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "writtenAuthorizationRef": { "type": "string", "maxLength": 160 },
+        "feedEndpoint": { "type": "string", "maxLength": 400 },
+        "autoSyncEnabled": { "type": "boolean" },
+        "syncIntervalHours": { "type": "number" },
+        "diffusionAuthorized": { "type": "boolean" },
+        "importedCount": { "type": "number" },
+        "lastSyncAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "portalName",
+        "country",
+        "integrationMode",
+        "agreementRef",
+        "diffusionAuthorized",
+        "importedCount",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized RENTORIA administrator identity record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Publicly browsable verified rental properties managed exclusively by RENTORIA admins."
+    },
+    "/propertyInternalNotes/{propertyId}": {
+      "schema": { "$ref": "#/entities/PropertyInternalNote" },
+      "description": "Admin-only internal owner coordination notes."
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/ClientProfile" },
+      "description": "Private client account profile containing PII; accessible only by the owner client or admins."
+    },
+    "/bookingRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/BookingRequest" },
+      "description": "Centralized reservation inquiries and payment tracking records routed exclusively to RENTORIA admins."
+    },
+    "/bookingRequests/{requestId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/BookingMessage" },
+      "description": "Conversation history between client and RENTORIA administrators for a booking request."
+    },
+    "/searchInquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/SearchInquiry" },
+      "description": "Quick property search requests and direct contact messages to RENTORIA."
+    },
+    "/importFeeds/{feedId}": {
+      "schema": { "$ref": "#/entities/ImportPartnerFeed" },
+      "description": "Authorized partner portal import sources managed by RENTORIA administrators."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator registry for RBAC verification."
+    }
+  }
+}

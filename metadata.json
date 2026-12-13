@@ -1,0 +1,6 @@
+{
+  "name": "RENTORIA — La location immobilière sans frontières",
+  "description": "Agence immobilière internationale 100 % en ligne spécialisée dans la location de logements vérifiés en France, Allemagne, Italie et Espagne.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

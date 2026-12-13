@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #071326;
+  --color-navy-900: #0B1C36;
+  --color-navy-800: #13294B;
+  --color-navy-700: #1D3B6A;
+  --color-gold-600: #9E7B26;
+  --color-gold-500: #B8933A;
+  --color-gold-400: #CFAF5E;
+  --color-gold-100: #F7F2E4;
+  --color-surface-50: #F8F9FB;
+  --color-surface-100: #F1F3F7;
+  --color-border-200: #E2E6EE;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

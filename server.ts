@@ -8,7 +8,7 @@ import { createServer as createViteServer } from 'vite';
 
 import { GoogleGenAI } from '@google/genai';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const BOOTSTRAP_ADMIN_EMAIL = 'josianeababi@gmail.com';
 const UPLOADS_DIR = path.resolve(process.cwd(), 'src/assets/uploads');
 
